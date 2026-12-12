@@ -1,0 +1,15 @@
+KURULUM
+1) VS Code > File > Open Folder > villa-sitesi
+2) Fotoğrafları images/ klasörüne koyun: 01.jpg ... 10.jpg ve fatih.jpg
+3) Dikey videoyu video/ klasörüne koyun: tanitim.mp4
+4) index.html'e çift tıklayıp tarayıcıda deneyin (form yalnızca yayında çalışır).
+
+YAYINLAMA (ücretsiz): app.netlify.com > Sites > klasörü sürükleyin.
+Formu e-postayla almak için: Netlify > Forms > Form notifications > Add notification > Email.
+
+TELEGRAM (isteğe bağlı)
+a) Telegram'da @BotFather'a yazın, /newbot ile bot oluşturun, size verdiği TOKEN'ı kopyalayın.
+b) Oluşturduğunuz bota bir mesaj atın. Sonra @userinfobot'a yazıp kendi CHAT ID'nizi öğrenin.
+c) Netlify > Site configuration > Environment variables: TELEGRAM_BOT_TOKEN ve TELEGRAM_CHAT_ID ekleyin.
+d) Netlify functions için siteyi GitHub üzerinden yayınlamanız en sağlıklısıdır (netlify/functions klasörü otomatik çalışır).
+Telegram kullanmayacaksanız index.html içinde USE_TELEGRAM = false yapın.
