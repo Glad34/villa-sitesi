@@ -316,7 +316,7 @@ f.addEventListener("submit",async e=>{
       '<div class="thanks"><img src="images/fatih.jpg" alt="Fatih Erdayı"><div><h2>Tebrikler, telefonunuzu aldık. En kısa sürede sizleri arayacağım.</h2><p>Mülkün fiyatını ve tüm ayrıntılarını paylaşmak için sizinle bizzat iletişime geçeceğim.</p><p class="who">Fatih Erdayı<br>Gayrimenkul Danışmanı, RE/MAX UP</p></div></div>';
     document.getElementById("bilgi").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
   }catch(err){
-    msg.textContent="Gönderilemedi. Lütfen tekrar deneyin.";
+    msg.textContent="Gönderilemedi. Lütfen tekrar deneyin..";
     btn.disabled=false;btn.textContent="Beni arayın";
   }
 });
