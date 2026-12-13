@@ -28,16 +28,27 @@ a{color:inherit;text-decoration:none}
 .btn:disabled{opacity:.6}
 
 /* ===== DİKEY VİDEO GİRİŞ ===== */
-#hero{position:relative;height:100vh;height:100svh;display:flex;justify-content:center;overflow:hidden;padding:max(16px,env(safe-area-inset-top)) 16px 112px;background:radial-gradient(ellipse at 50% 35%,#1f2f28,#070b09)}
-#vbox{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;background:#000;border-radius:28px;overflow:hidden;border:1px solid #c0a27355;box-shadow:0 20px 70px #000c;transform:translateZ(0)}
-#vbox video{width:100%;height:100%;object-fit:cover;display:block}
+#hero{position:relative;height:100vh;height:100svh;display:flex;justify-content:center;overflow:hidden;padding:max(18px,env(safe-area-inset-top)) 16px 108px;
+  background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,transparent 62%),linear-gradient(170deg,#f7eddb 0%,#e8d6ab 55%,#c9a76a 100%)}
+@media(min-width:761px){#hero::before{content:"";position:absolute;inset:max(14px,env(safe-area-inset-top)) 14px 96px;border:1px solid #a8834c55;border-radius:34px;pointer-events:none}}
+#vbox{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;padding:5px;border-radius:34px;
+  background:linear-gradient(145deg,#f4e6bf,#b8935a 35%,#f1e2bb 60%,#9a7640);
+  box-shadow:0 30px 60px -18px #4a361a99,0 8px 18px #4a361a44}
+#vin{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#000;transform:translateZ(0)}
+#vin video{width:100%;height:100%;object-fit:cover;display:block}
 #snd{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid #f3ede266;background:#0d131199;color:var(--cream);font-size:1.1rem;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-/* sabit "kaydırın" yazısı */
-#scrollcue{position:fixed;left:0;right:0;bottom:0;z-index:450;padding:34px 16px max(14px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;background:linear-gradient(transparent,#0d1311d9 55%);transition:opacity .5s,transform .5s}
-#scrollcue.hide{opacity:0;transform:translateY(20px)}
-#scrollcue span{display:block;font-size:clamp(1.05rem,4.6vw,1.35rem);font-weight:600;color:var(--cream);letter-spacing:.01em;text-shadow:0 2px 12px #000}
-#scrollcue .arrow{display:block;width:20px;height:20px;margin:6px auto 0;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(45deg);animation:bob 1.5s infinite}
-@keyframes bob{0%,100%{transform:translateY(-4px) rotate(45deg);opacity:.5}50%{transform:translateY(7px) rotate(45deg);opacity:1}}
+/* sabit "Fiyatı öğrenin" düğmesi */
+#scrollcue{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:450;display:flex;align-items:center;gap:16px;padding:10px 10px 10px 26px;border:0;border-radius:var(--r);cursor:pointer;font-family:inherit;text-align:left;color:#1b1608;overflow:hidden;white-space:nowrap;
+  background:linear-gradient(135deg,#f6e9c4,#c9a469 55%,#a8834c);box-shadow:0 10px 30px #0009,inset 0 0 0 1px #fff7;transition:opacity .5s,transform .5s;animation:glow 2.4s infinite}
+#scrollcue.hide{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
+#scrollcue small{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.7}
+#scrollcue b{display:block;font-size:1.12rem;letter-spacing:.08em;font-weight:700;margin-top:2px}
+#scrollcue .ico{width:42px;height:42px;border-radius:50%;background:#1b1608;display:grid;place-items:center;flex:none}
+#scrollcue .ico i{width:10px;height:10px;border-right:2px solid #f6e9c4;border-bottom:2px solid #f6e9c4;transform:rotate(45deg);animation:bob 1.4s infinite}
+#scrollcue::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:sh 3.4s infinite}
+@keyframes bob{0%,100%{transform:translateY(-3px) rotate(45deg)}50%{transform:translateY(4px) rotate(45deg)}}
+@keyframes glow{0%,100%{box-shadow:0 10px 30px #0009,inset 0 0 0 1px #fff7,0 0 0 0 #c9a46988}50%{box-shadow:0 10px 30px #0009,inset 0 0 0 1px #fff7,0 0 0 14px #c9a46900}}
+@keyframes sh{0%{left:-60%}55%,100%{left:140%}}
 
 /* ===== 3D SAHNE ===== */
 #journey{position:relative}
@@ -73,20 +84,24 @@ section.block{padding:clamp(64px,12vh,150px) clamp(22px,6vw,90px)}
 .adv h3{font-size:clamp(1.35rem,2.6vw,1.9rem);color:var(--cream);margin:0 0 1.4rem;max-width:560px;line-height:1.25;font-style:italic}
 .adv .sign{color:var(--gold);margin-top:1.6rem;font-weight:500}
 
-.form{min-height:100vh;min-height:100svh;display:flex;align-items:center;background:radial-gradient(ellipse at 20% 100%,#24352e 0%,var(--ink) 60%)}
-.form h2{font-size:clamp(2rem,4.6vw,3.8rem);max-width:860px}
-.form .sub{color:var(--mute);margin:1.4rem 0 2.2rem;max-width:640px;line-height:1.75}
+.form{min-height:100vh;min-height:100svh;display:flex;align-items:center;color:var(--ink);
+  background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,transparent 60%),linear-gradient(170deg,#f7eddb 0%,#e8d6ab 55%,#c9a76a 100%)}
+.form h2{font-size:clamp(2.3rem,5.4vw,4.4rem);max-width:820px;color:var(--ink)}
+.form .sub{color:#4a4233;margin:1.2rem 0 2.4rem;max-width:560px;line-height:1.7;font-size:clamp(1.02rem,1.6vw,1.2rem)}
 form{display:grid;gap:14px;max-width:520px}
-input[type=tel]{width:100%;background:#ffffff0d;border:1px solid #f3ede255;border-radius:8px;padding:1.05rem 1.1rem;color:var(--cream);font:inherit;font-size:16px;min-height:54px}
-input::placeholder{color:#8d897f}
+.tl{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#7a5c2a}
+input[type=tel]{width:100%;background:#fffaf0;border:1.5px solid #a8834c;border-radius:12px;padding:1rem 1.2rem;color:var(--ink);font:inherit;font-size:max(16px,1.35rem);letter-spacing:.04em;min-height:62px;box-shadow:0 8px 24px -10px #4a361a66}
+input[type=tel]:focus{outline:3px solid #c9a46966;border-color:#7a5c2a}
+input::placeholder{color:#a79d88}
 .hp{position:absolute;left:-9999px}
-#msg{min-height:1.3em;font-size:.9rem;color:#e7b4a4}
-.small{font-size:.8rem;color:#8d897f;line-height:1.5}
+#msg{min-height:1.3em;font-size:.9rem;color:#a02c1c}
+.form .btn.solid{background:var(--ink);color:#f6e9c4;border-color:var(--ink);min-height:58px;font-size:1.05rem;letter-spacing:.04em}
+.form .btn.solid:hover{background:#a8834c;border-color:#a8834c;color:#fff}
 .thanks{display:grid;grid-template-columns:minmax(140px,230px) 1fr;gap:clamp(20px,4vw,48px);align-items:center;animation:in .8s ease both}
 .thanks img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:var(--ink2)}
 .thanks h2{font-size:clamp(2rem,4.4vw,3.6rem)}
-.thanks p{color:var(--mute);line-height:1.7;margin-top:1rem}
-.thanks .who{color:var(--gold);margin-top:1.2rem}
+.thanks p{color:#4a4233;line-height:1.7;margin-top:1rem}
+.thanks .who{color:#7a5c2a;margin-top:1.2rem}
 @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 footer{padding:28px 22px;text-align:center;font-size:.8rem;color:#7f7b72;background:var(--ink)}
 
@@ -95,7 +110,7 @@ footer{padding:28px 22px;text-align:center;font-size:.8rem;color:#7f7b72;backgro
   .adv img{max-width:340px}.thanks img{max-width:200px}
   #bar,#count{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#scrollcue .arrow{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#scrollcue,#scrollcue::after,#scrollcue .ico i{animation:none}}
 </style>
 </head>
 <body>
@@ -103,14 +118,14 @@ footer{padding:28px 22px;text-align:center;font-size:.8rem;color:#7f7b72;backgro
 <main id="top">
 
 <section id="hero" aria-label="Tanıtım videosu">
-  <div id="vbox">
+  <div id="vbox"><div id="vin">
     <video id="vid" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="images/01.jpg">
       <source src="video/tanitim.mp4" type="video/mp4">
     </video>
     <button id="snd" type="button" aria-label="Sesi aç">🔇</button>
-  </div>
+  </div></div>
 </section>
-<div id="scrollcue" aria-hidden="true"><span>Fiyatı görmek için kaydırın</span><i class="arrow"></i></div>
+<button id="scrollcue" type="button" aria-label="Fiyatı öğrenmek için aşağı kaydırın"><span><small>Aşağı kaydırın</small><b>Fiyatı öğrenin</b></span><span class="ico"><i></i></span></button>
 
 <div id="journey"><div id="stage" aria-label="Villa fotoğraf gezisi"></div></div>
 <div id="ui"><div id="bar"><i></i></div><div id="count"></div></div>
@@ -144,15 +159,15 @@ footer{padding:28px 22px;text-align:center;font-size:.8rem;color:#7f7b72;backgro
 <section class="block form" id="bilgi">
   <div class="wrap">
     <div id="formArea">
-      <h2>Fiyat bilgisini sizinle birebir paylaşmak istiyoruz.</h2>
-      <p class="sub">Özel mülklerle çalıştığımız için bizim açımızdan mahremiyet ve ciddiyet önceliklidir. Bu yüzden fiyatı, sizin gibi ciddi müşterilerimizle birebir tanışarak iletmek isteriz. Telefon numaranızı yazın, sizi hemen arayalım.</p>
+      <h2>Sizinle tanışmak istiyoruz.</h2>
+      <p class="sub">Sizin gibi özel müşterilerimize fiyat bilgisini paylaşabilmemiz için telefon numaranızı bırakın.</p>
       <form name="portfoy-talep" id="f" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="portfoy-talep">
         <p class="hp"><label>Bu alanı boş bırakın <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <input type="tel" name="telefon" id="tel" inputmode="tel" autocomplete="tel" placeholder="Telefon numaranız (05XX XXX XX XX)" aria-label="Telefon numaranız" required>
+        <label class="tl" for="tel">Telefon numaranız</label>
+        <input type="tel" name="telefon" id="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required>
         <p id="msg" role="alert"></p>
         <button class="btn solid" type="submit" id="send">Beni arayın</button>
-        <p class="small">Numaranız yalnızca sizi aramak için kullanılır, kimseyle paylaşılmaz.</p>
       </form>
     </div>
   </div>
@@ -197,6 +212,7 @@ vid.addEventListener("error",()=>{snd.style.display="none"},true);
 
 /* ---- Sabit "Fiyatı görmek için kaydırın" yazısı: telefon bölümünde kaybolur ---- */
 const cue=document.getElementById("scrollcue");
+cue.addEventListener("click",()=>scrollBy({top:innerHeight*.9,behavior:reduce?"auto":"smooth"}));
 new IntersectionObserver(es=>{es.forEach(e=>cue.classList.toggle("hide",e.isIntersecting))},{threshold:.2}).observe(document.getElementById("bilgi"));
 
 /* ---- 3D fotoğraf yolculuğu ---- */
