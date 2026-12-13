@@ -177,10 +177,12 @@ footer{padding:28px 22px;text-align:center;font-size:.8rem;color:#7f7b72;backgro
 
 <script>
 /* ============ AYARLAR ============ */
-// Cloudflare/GitHub Pages kullanırsanız formspree.io adresinizi buraya yazın. Netlify’da boş bırakın.
-const FORM_ENDPOINT = "";
-// Telegram bildirimi için Netlify Function kullanılır (OKUBENI.txt’ye bakın). Kullanmayacaksanız false yapın.
-const USE_TELEGRAM = true;
+// Google Apps Script Web Uygulaması URL'si:
+const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyTPLweBUSRbts-EZnG7vf0iGgXVUoP6n5m9pr6ugZYEeAPuhzHUeo0SDCSEQNWVcU8kQ/exec";
+
+// Netlify Forms veya Telegram kullanıyorsanız true yapabilirsiniz:
+const USE_NETLIFY_FORM = false;
+const USE_TELEGRAM = false;
 
 // Fotoğraf akışı. Dosyaları images/ klasörüne koyun.
 const SLIDES = [
@@ -284,20 +286,37 @@ f.addEventListener("submit",async e=>{
   if(f.elements["bot-field"].value)return;
   const tel=f.telefon.value.trim(),digits=tel.replace(/\D/g,"");
   if(digits.length<10||digits.length>13){msg.textContent="Lütfen geçerli bir telefon numarası girin. Örnek: 0532 000 00 00";f.telefon.focus();return}
-  btn.disabled=true;btn.textContent="Gönderiliyor";
-  const jobs=[];
-  const data=new FormData(f);
-  jobs.push(FORM_ENDPOINT
-    ? fetch(FORM_ENDPOINT,{method:"POST",body:data,headers:{Accept:"application/json"}})
-    : fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()}));
-  if(USE_TELEGRAM)jobs.push(fetch("/.netlify/functions/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({telefon:tel})}));
-  const res=await Promise.allSettled(jobs);
-  if(res.some(r=>r.status==="fulfilled"&&r.value.ok)){
+  btn.disabled=true;btn.textContent="Gönderiliyor...";
+  try{
+    const jobs=[];
+    if(GOOGLE_SHEETS_URL){
+      const sheetBody=new URLSearchParams({telefon:tel});
+      jobs.push(
+        fetch(GOOGLE_SHEETS_URL,{method:"POST",body:sheetBody})
+          .then(r=>r.json())
+          .then(res=>{if(res.result!=="success")throw new Error("Google Sheets hatası");return true})
+      );
+    }
+    if(USE_NETLIFY_FORM){
+      const data=new FormData(f);
+      jobs.push(
+        fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()})
+          .then(r=>{if(!r.ok)throw new Error("Form hatası");return true})
+      );
+    }
+    if(USE_TELEGRAM){
+      jobs.push(
+        fetch("/.netlify/functions/telegram",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({telefon:tel})})
+          .then(r=>{if(!r.ok)throw new Error("Telegram hatası");return true})
+      );
+    }
+    if(jobs.length===0)throw new Error("Gönderim adresi ayarlanmamış");
+    await Promise.all(jobs);
     document.getElementById("formArea").innerHTML=
-     '<div class="thanks"><img src="images/fatih.jpg" alt="Fatih Erdayı"><div><h2>Tebrikler, ilk adımı attınız. Sizi hemen arıyorum.</h2><p>Numaranızı aldım. En kısa sürede sizi bizzat arayıp mülkün fiyatını ve ayrıntılarını paylaşacağım.</p><p class="who">Fatih Erdayı<br>Gayrimenkul danışmanı, RE/MAX UP</p></div></div>';
-    document.getElementById("bilgi").scrollIntoView({block:"center"});
-  }else{
-    msg.textContent="Gönderilemedi. Lütfen tekrar deneyin";
+      '<div class="thanks"><img src="images/fatih.jpg" alt="Fatih Erdayı"><div><h2>Tebrikler, telefonunuzu aldık. En kısa sürede sizleri arayacağım.</h2><p>Mülkün fiyatını ve tüm ayrıntılarını paylaşmak için sizinle bizzat iletişime geçeceğim.</p><p class="who">Fatih Erdayı<br>Gayrimenkul Danışmanı, RE/MAX UP</p></div></div>';
+    document.getElementById("bilgi").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  }catch(err){
+    msg.textContent="Gönderilemedi. Lütfen tekrar deneyin.";
     btn.disabled=false;btn.textContent="Beni arayın";
   }
 });
