@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1311">
 <title>Fatih Erdayı | Size Özel Gayrimenkul Danışmanlığı</title>
-<meta name="description" content="RE/MAX UP Gayrimenkul Danışmanı Fatih Erdayı — Fiyat ve detaylı bilgi için hemen arayın veya aranma saati seçin.">
+<meta name="description" content="RE/MAX UP Gayrimenkul Danışmanı Fatih Erdayı — Özel portföylerimiz hakkında birebir görüşmek için hemen arayın veya randevu bırakın.">
 <meta property="og:title" content="Fatih Erdayı | Size Özel Gayrimenkul Danışmanlığı">
-<meta property="og:description" content="Fiyat ve detay bilgisi için hemen arayın veya size uygun saat için randevu bırakın.">
+<meta property="og:description" content="Özel portföylerimiz için birebir telefon görüşmesi veya randevu talebi oluşturun.">
 <meta property="og:image" content="https://villa-sitesi.remax-cesme-fatih-erdayi.workers.dev/images/fatih.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +16,11 @@
 :root{
   --ink:#0d1311;
   --ink2:#141c19;
+  --ink3:#1b2521;
   --cream:#f3ede2;
   --mute:#b9b3a6;
   --gold:#c0a273;
-  --gold-dark:#8c6b39;
-  --champagne:#f7eddb;
+  --gold-hi:#e5cfa0;
   --r:999px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -31,225 +31,312 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-/* ===== GİRİŞ: VİDEO + HIZLI İLETİŞİM ===== */
-#hero{
-  min-height:100vh;
-  min-height:100svh;
-  display:flex;
-  align-items:center;
-  color:var(--ink);
-  padding:max(22px,env(safe-area-inset-top)) clamp(16px,4vw,48px) clamp(36px,6vh,64px);
-  background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,transparent 65%),linear-gradient(165deg,#f8efe0 0%,#ead8b0 55%,#cca86e 100%);
+/* ===== 1. BÖLÜM: TAM EKRAN 3D VİDEO GİRİŞ ===== */
+#heroWrap{
+  position:relative;
+  height:135vh;
+  height:135svh;
+  background:var(--ink);
 }
-.hero-grid{
+#heroStage{
+  position:sticky;
+  top:0;
   width:100%;
-  max-width:1120px;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:minmax(280px,360px) minmax(0,1fr);
-  gap:clamp(24px,5vw,64px);
-  align-items:center;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  perspective:1200px;
+  perspective-origin:50% 45%;
+  background:#070a09;
 }
-
-/* Video Çerçevesi */
-.video-col{display:flex;flex-direction:column;align-items:center}
-#vbox{
+#heroCard{
   position:relative;
   width:100%;
-  max-width:350px;
-  aspect-ratio:9/16;
-  max-height:78svh;
-  padding:5px;
-  border-radius:32px;
-  background:linear-gradient(145deg,#f5e7c2,#b8935a 38%,#f1e2bb 62%,#8f6c38);
-  box-shadow:0 28px 56px -18px #4a361a99,0 8px 18px #4a361a33;
+  height:100%;
+  transform-style:preserve-3d;
+  will-change:transform,opacity;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#070a09;
 }
-#vin{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#0d1311;transform:translateZ(0)}
-#vin video{width:100%;height:100%;object-fit:cover;display:block}
+/* Masaüstünde yan boşlukları şık dolduran bulanık fon */
+.hero-ambient{
+  position:absolute;
+  inset:-40px;
+  background:url("images/fatih.jpg") center/cover no-repeat;
+  filter:blur(42px) brightness(.32) saturate(.9);
+  transform:scale(1.12);
+  pointer-events:none;
+}
+#vid{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+  display:block;
+}
+@media(min-width:769px){
+  #vid{
+    width:auto;
+    height:100%;
+    max-width:100%;
+    aspect-ratio:9/16;
+    box-shadow:0 0 90px rgba(0,0,0,.85);
+  }
+}
+@media(max-width:768px){
+  .hero-ambient{display:none}
+}
+/* Alt kenarda okunabilirlik gölgesi */
+#heroCard::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(to bottom,rgba(13,19,17,.38) 0%,transparent 22%,transparent 72%,rgba(13,19,17,.82) 100%);
+}
+
+/* Sağ Üst: Sesi Aç / Kapat */
 #snd{
   position:absolute;
-  left:50%;
-  bottom:14px;
-  transform:translateX(-50%);
+  z-index:5;
+  top:max(16px,env(safe-area-inset-top));
+  right:16px;
   display:inline-flex;
   align-items:center;
   gap:7px;
-  padding:9px 16px;
+  padding:10px 16px;
+  min-height:42px;
   border-radius:var(--r);
-  border:1px solid #f3ede277;
-  background:#0d1311c2;
+  border:1px solid #f3ede255;
+  background:#0d131199;
   color:var(--cream);
   font-size:.82rem;
   font-weight:600;
   letter-spacing:.03em;
-  white-space:nowrap;
-  -webkit-backdrop-filter:blur(8px);
-  backdrop-filter:blur(8px);
-  transition:background .2s,transform .2s;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  transition:background .2s,border-color .2s;
 }
-#snd:hover{background:#0d1311eb}
+#snd:hover{background:#0d1311dd;border-color:var(--gold)}
 
-/* Sağ Aksiyon Kartı */
-.action-col{display:flex;flex-direction:column;gap:18px}
-.eyebrow{
-  display:inline-flex;
+/* Alt Sabit Yönlendirme: İletişime Geçin */
+#scrollcue{
+  position:fixed;
+  left:50%;
+  bottom:max(20px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:450;
+  display:flex;
   align-items:center;
-  gap:8px;
-  font-size:.74rem;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  font-weight:700;
-  color:#6c5024;
+  gap:14px;
+  padding:9px 10px 9px 22px;
+  border:0;
+  border-radius:var(--r);
+  color:#151108;
+  white-space:nowrap;
+  background:linear-gradient(135deg,#f6e9c4,#c9a469 58%,#a8834c);
+  box-shadow:0 12px 32px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.45);
+  transition:opacity .45s ease,transform .45s ease;
+  animation:glow 2.5s infinite;
 }
-.eyebrow::before{content:"";width:22px;height:1.5px;background:#8c6b39}
-.action-col h1{font-size:clamp(2.2rem,4.4vw,3.7rem);color:var(--ink)}
-.hero-sub{color:#463e2f;font-size:clamp(.98rem,1.3vw,1.1rem);line-height:1.6;max-width:520px}
+#scrollcue.hide{opacity:0;pointer-events:none;transform:translate(-50%,26px)}
+#scrollcue small{display:block;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.75}
+#scrollcue b{display:block;font-size:.98rem;letter-spacing:.02em;font-weight:700;margin-top:2px}
+#scrollcue .ico{width:38px;height:38px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+#scrollcue .ico i{width:9px;height:9px;border-right:2px solid #f6e9c4;border-bottom:2px solid #f6e9c4;transform:rotate(45deg);animation:bob 1.4s infinite}
+@keyframes bob{0%,100%{transform:translateY(-3px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
+@keyframes glow{0%,100%{box-shadow:0 12px 32px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.45),0 0 0 0 rgba(192,162,115,.5)}50%{box-shadow:0 12px 32px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.45),0 0 0 14px rgba(192,162,115,0)}}
 
-/* Hemen Ara Ana Buton */
+/* ===== 2. BÖLÜM: BİREBİR İLETİŞİM & RANDEVU ===== */
+#iletisim{
+  position:relative;
+  z-index:2;
+  background:radial-gradient(ellipse at 50% 0%,#1d2924 0%,var(--ink) 68%);
+  padding:clamp(56px,9vh,110px) clamp(18px,5vw,48px);
+  border-top:1px solid #c0a27333;
+  perspective:1100px;
+}
+.contact-wrap{
+  max-width:640px;
+  margin:0 auto;
+}
+.section-head{
+  text-align:center;
+  margin-bottom:clamp(26px,4vh,38px);
+}
+.eyebrow{
+  display:inline-block;
+  font-size:.74rem;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+.section-head h1{
+  font-size:clamp(2.2rem,5.4vw,3.5rem);
+  color:var(--cream);
+}
+.section-head p{
+  color:var(--mute);
+  font-size:clamp(.95rem,1.4vw,1.05rem);
+  line-height:1.65;
+  margin-top:10px;
+  max-width:520px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* Doğrudan Hemen Ara Butonu (Numara yazmaz, tek tıkla arar) */
 .call-btn{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:14px;
+  gap:16px;
   width:100%;
-  max-width:520px;
-  padding:14px 20px;
-  border-radius:16px;
-  background:var(--ink);
-  color:#f6e9c4;
-  box-shadow:0 16px 32px -12px #1b150a99;
-  transition:transform .2s,background .2s;
-  min-height:66px;
+  padding:16px 22px;
+  border-radius:18px;
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold) 65%,#a5814b);
+  color:var(--ink);
+  box-shadow:0 18px 36px -14px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.35);
+  transition:transform .25s,filter .25s;
+  min-height:72px;
 }
-.call-btn:hover{background:#1c2823;transform:translateY(-2px)}
+.call-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .call-btn .c-left{display:flex;align-items:center;gap:14px}
 .call-btn .c-ico{
-  width:42px;height:42px;border-radius:50%;
-  background:linear-gradient(135deg,#f6e9c4,#c9a469);
-  color:var(--ink);
-  display:grid;place-items:center;font-size:1.15rem;flex:none;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--ink);
+  color:var(--gold-hi);
+  display:grid;place-items:center;font-size:1.2rem;flex:none;
 }
-.call-btn small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.78;font-weight:600}
-.call-btn strong{display:block;font-size:1.1rem;font-weight:700;margin-top:2px;letter-spacing:.02em}
-.call-btn .c-arr{font-size:1.25rem;opacity:.85}
+.call-btn small{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.78}
+.call-btn strong{display:block;font-size:1.22rem;font-weight:700;margin-top:2px;letter-spacing:.01em}
+.call-btn .c-arr{font-size:1.35rem;font-weight:700}
 
 .or-line{
   display:flex;
   align-items:center;
-  gap:12px;
-  max-width:520px;
-  color:#6c5024;
-  font-size:.78rem;
+  gap:14px;
+  margin:22px 0;
+  color:var(--mute);
+  font-size:.76rem;
   font-weight:600;
-  letter-spacing:.12em;
+  letter-spacing:.16em;
   text-transform:uppercase;
 }
-.or-line::before,.or-line::after{content:"";flex:1;height:1px;background:#8c6b3944}
+.or-line::before,.or-line::after{content:"";flex:1;height:1px;background:#c0a27333}
 
-/* Form / Takvim Kartı */
+/* Numara Bırakma & Takvim Kartı (Sakin, uyumlu koyu lüks ton) */
 .card{
-  width:100%;
-  max-width:520px;
-  background:#fffaf0eb;
-  border:1px solid #c9a46988;
+  background:var(--ink2);
+  border:1px solid #c0a27344;
   border-radius:20px;
-  padding:clamp(18px,3vw,26px);
-  box-shadow:0 20px 44px -18px #4a361a55;
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
+  padding:clamp(22px,4vw,32px);
+  box-shadow:0 24px 48px -20px rgba(0,0,0,.75);
 }
-.card-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;font-weight:600;color:var(--ink);margin-bottom:4px}
-.card-desc{font-size:.9rem;color:#544b3b;line-height:1.5;margin-bottom:16px}
+.card-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.65rem,3vw,2.05rem);color:var(--cream);margin-bottom:6px}
+.card-desc{font-size:.93rem;color:var(--mute);line-height:1.55;margin-bottom:18px}
 
-.field-label{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#7a5c2a;margin-bottom:8px}
+.field-label{display:block;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:8px}
 input[type=tel],input[type=date]{
   width:100%;
-  background:#fff;
-  border:1.5px solid #b8935a;
+  background:var(--ink);
+  border:1.5px solid #c0a27355;
   border-radius:12px;
-  padding:.9rem 1.1rem;
-  color:var(--ink);
+  padding:.95rem 1.15rem;
+  color:var(--cream);
   font:inherit;
   font-size:max(16px,1.15rem);
-  letter-spacing:.03em;
-  min-height:54px;
+  letter-spacing:.04em;
+  min-height:56px;
+  color-scheme:dark;
   transition:border-color .2s,box-shadow .2s;
 }
-input[type=tel]:focus,input[type=date]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px #c9a46955}
-input::placeholder{color:#a89e8a}
+input[type=tel]:focus,input[type=date]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #c0a27333}
+input::placeholder{color:#78746a}
 .hp{position:absolute;left:-9999px}
 
 .primary-btn{
   width:100%;
-  min-height:54px;
-  margin-top:12px;
-  border:0;
+  min-height:56px;
+  margin-top:14px;
+  border:1px solid var(--gold);
   border-radius:12px;
-  background:linear-gradient(135deg,#c9a469,#a37b41);
-  color:#151109;
+  background:transparent;
+  color:var(--cream);
   font-size:1rem;
-  font-weight:700;
-  letter-spacing:.03em;
-  padding:.85rem 1.2rem;
-  box-shadow:0 10px 22px -10px #4a361a88;
-  transition:filter .2s,transform .2s;
+  font-weight:600;
+  letter-spacing:.04em;
+  padding:.9rem 1.2rem;
+  transition:background .25s,color .25s,transform .2s;
 }
-.primary-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.primary-btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.primary-btn:hover{background:var(--gold);color:var(--ink);transform:translateY(-1px)}
+.primary-btn.solid{background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:var(--ink);border:0;font-weight:700}
+.primary-btn.solid:hover{filter:brightness(1.06)}
+.primary-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 
 /* Adım 2: Tarih & Saat Seçimi */
-.step-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #c9a46944}
-.tel-pill{font-size:.9rem;font-weight:700;color:var(--ink)}
-.edit-tel{background:none;border:0;color:#7a5c2a;font-size:.82rem;font-weight:600;text-decoration:underline;padding:4px 0}
+.step-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #c0a2732b}
+.tel-pill{font-size:.92rem;font-weight:600;color:var(--cream)}
+.edit-tel{background:none;border:0;color:var(--gold);font-size:.82rem;font-weight:600;text-decoration:underline;padding:4px 0}
 
-.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
 .chips.times{grid-template-columns:repeat(3,1fr)}
 .chip{
-  min-height:44px;
+  min-height:46px;
   padding:8px 10px;
   border-radius:10px;
-  border:1.5px solid #c9a46977;
-  background:#fff;
-  color:var(--ink);
+  border:1px solid #c0a27344;
+  background:var(--ink);
+  color:var(--cream);
   font-size:.86rem;
-  font-weight:600;
+  font-weight:500;
   transition:all .18s;
   text-align:center;
 }
-.chip:hover{border-color:var(--ink);background:#fdf7ea}
-.chip.active{background:var(--ink);color:#f6e9c4;border-color:var(--ink);box-shadow:0 6px 14px -6px #0d131188}
+.chip:hover{border-color:var(--gold);background:var(--ink3)}
+.chip.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
 
-#customDateWrap{margin:-4px 0 14px;display:none}
+#customDateWrap{margin:-6px 0 16px;display:none}
 #customDateWrap.show{display:block;animation:fadeIn .25s ease}
 #timeSection{display:none;animation:fadeIn .25s ease}
 #timeSection.show{display:block}
-.err-msg{min-height:1.25em;font-size:.86rem;font-weight:600;color:#a02c1c;margin-top:8px}
+.err-msg{min-height:1.25em;font-size:.86rem;font-weight:500;color:#f08c7e;margin-top:8px}
 .hidden{display:none!important}
 
 /* Teşekkür Kartı */
-.thanks-card{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;animation:fadeIn .45s ease}
-.thanks-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--ink2);border:1px solid #c9a46988}
-.thanks-card h2{font-size:1.75rem;color:var(--ink);line-height:1.12}
-.thanks-card p{color:#463e2f;font-size:.94rem;line-height:1.55;margin-top:8px}
-.thanks-card .who{color:#7a5c2a;font-weight:700;font-size:.86rem;margin-top:10px}
-.thanks-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.mini-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--r);font-size:.82rem;font-weight:600;border:1px solid #8c6b39;color:var(--ink);background:transparent}
-.mini-link.dark{background:var(--ink);color:#f6e9c4;border-color:var(--ink)}
+.thanks-card{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;animation:fadeIn .45s ease}
+.thanks-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--ink);border:1px solid #c0a27366}
+.thanks-card h2{font-size:clamp(1.6rem,3vw,2.1rem);color:var(--cream);line-height:1.12}
+.thanks-card p{color:var(--mute);font-size:.95rem;line-height:1.6;margin-top:8px}
+.thanks-card strong{color:var(--gold-hi)}
+.thanks-card .who{color:var(--gold);font-weight:600;font-size:.86rem;margin-top:12px}
+.thanks-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mini-link{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:var(--r);font-size:.84rem;font-weight:700;background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:var(--ink)}
 
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* ===== DANIŞMAN HAKKIMDA + FOTOĞRAF SLİDER ===== */
+/* ===== 3. BÖLÜM: DANIŞMAN HAKKIMDA + FOTOĞRAF SLİDER ===== */
 #danisman{
-  background:var(--ink2);
+  position:relative;
+  z-index:2;
+  background:var(--ink);
   padding:clamp(56px,10vh,120px) clamp(18px,5vw,64px);
-  border-top:1px solid #c0a27333;
+  border-top:1px solid #c0a27328;
+  perspective:1100px;
 }
 .adv-wrap{
   max-width:1120px;
   margin:0 auto;
   display:grid;
-  grid-template-columns:minmax(280px,430px) 1fr;
-  gap:clamp(28px,6vw,72px);
+  grid-template-columns:minmax(280px,420px) 1fr;
+  gap:clamp(32px,6vw,76px);
   align-items:start;
 }
 
@@ -263,16 +350,11 @@ input::placeholder{color:#a89e8a}
   scrollbar-width:none;
   border-radius:14px;
   border:1px solid #c0a27344;
-  background:var(--ink);
-  box-shadow:0 24px 48px -18px #000a;
+  background:var(--ink2);
+  box-shadow:0 28px 56px -20px rgba(0,0,0,.85);
 }
 .slider-track::-webkit-scrollbar{display:none}
-.slide-item{
-  flex:0 0 100%;
-  scroll-snap-align:start;
-  aspect-ratio:4/5;
-  position:relative;
-}
+.slide-item{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;position:relative}
 .slide-item img{width:100%;height:100%;object-fit:cover;display:block}
 .slider-nav{
   position:absolute;
@@ -281,145 +363,162 @@ input::placeholder{color:#a89e8a}
   width:42px;height:42px;
   border-radius:50%;
   border:1px solid #f3ede255;
-  background:#0d1311aa;
+  background:#0d1311b8;
   color:var(--cream);
   font-size:1.3rem;
   display:grid;place-items:center;
   -webkit-backdrop-filter:blur(6px);
   backdrop-filter:blur(6px);
-  transition:background .2s;
+  transition:background .2s,color .2s;
   z-index:2;
 }
 .slider-nav:hover{background:var(--gold);color:var(--ink)}
 .slider-nav.prev{left:12px}
 .slider-nav.next{right:12px}
 .slider-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
-.dot{
-  width:8px;height:8px;border-radius:var(--r);border:0;
-  background:#f3ede244;transition:width .25s,background .25s;padding:0;
-}
+.dot{width:8px;height:8px;border-radius:var(--r);border:0;background:#f3ede244;transition:width .25s,background .25s;padding:0}
 .dot.active{width:24px;background:var(--gold)}
 
 /* Hakkımda Metni */
-.adv-info h2{font-size:clamp(2.3rem,4.5vw,3.6rem);color:var(--cream)}
+.adv-info h2{font-size:clamp(2.3rem,4.5vw,3.7rem);color:var(--cream)}
 .adv-info .role{color:var(--gold);margin:.55rem 0 1.2rem;font-weight:600;letter-spacing:.04em}
 .adv-info h3{font-size:clamp(1.3rem,2.3vw,1.75rem);color:var(--cream);margin:0 0 1.3rem;line-height:1.28;font-style:italic}
-.adv-info p{color:var(--mute);line-height:1.75;margin-bottom:.95rem;max-width:580px;font-size:.98rem}
+.adv-info p{color:var(--mute);line-height:1.78;margin-bottom:.95rem;max-width:580px;font-size:.98rem}
 .adv-info .sign{color:var(--gold);margin-top:1.5rem;font-weight:600}
 
 footer{padding:26px 20px;text-align:center;font-size:.8rem;color:#7f7b72;background:var(--ink);border-top:1px solid #ffffff0d}
 
-/* ===== MOBİL UYUM ===== */
-@media(max-width:920px){
-  .hero-grid{grid-template-columns:1fr;gap:22px}
-  #vbox{max-width:290px;max-height:54svh}
-  .action-col{align-items:stretch}
-  .action-col h1{font-size:clamp(2rem,8vw,2.6rem)}
+/* ===== 3D KAYDIRMA ANİMASYONLARI ===== */
+.anim3d{
+  opacity:0;
+  transform:perspective(1100px) translate3d(0,48px,-70px) rotateX(9deg) scale(.96);
+  transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .75s ease;
+  will-change:transform,opacity;
+}
+.anim3d.in{
+  opacity:1;
+  transform:perspective(1100px) translate3d(0,0,0) rotateX(0deg) scale(1);
+}
+
+/* ===== MOBİL ===== */
+@media(max-width:860px){
   .adv-wrap{grid-template-columns:1fr}
-  .slider-box{max-width:400px;margin:0 auto}
+  .slider-box{max-width:390px;margin:0 auto}
 }
 @media(max-width:480px){
   .chips.times{grid-template-columns:repeat(2,1fr)}
   .thanks-card{grid-template-columns:1fr}
-  .thanks-card img{max-width:160px}
+  .thanks-card img{max-width:150px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #scrollcue,#scrollcue .ico i{animation:none}
+  .anim3d{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
 
 <main>
-  <!-- GİRİŞ: VİDEO + HIZLI İLETİŞİM -->
-  <section id="hero" aria-label="Danışman videosu ve hızlı iletişim">
-    <div class="hero-grid">
-
-      <div class="video-col">
-        <div id="vbox">
-          <div id="vin">
-            <video id="vid" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="images/fatih.jpg">
-              <source src="video/tanitim.mp4" type="video/mp4">
-            </video>
-            <button id="snd" type="button" aria-label="Sesi aç">🔇 Sesi Aç</button>
-          </div>
-        </div>
+  <!-- 1. TAM EKRAN VİDEO GİRİŞ -->
+  <section id="heroWrap" aria-label="Danışman tanıtım videosu">
+    <div id="heroStage">
+      <div id="heroCard">
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <video id="vid" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="images/fatih.jpg">
+          <source src="video/tanitim.mp4" type="video/mp4">
+        </video>
+        <button id="snd" type="button" aria-label="Sesi aç">🔇 Sesi Aç</button>
       </div>
-
-      <div class="action-col">
-        <span class="eyebrow">RE/MAX UP • Fatih Erdayı</span>
-        <h1>Size Özel Gayrimenkul Danışmanlığı</h1>
-        <p class="hero-sub">Fiyat ve tüm detaylar için aşağıdaki butona dokunup beni hemen arayabilir ya da numaranızı bırakarak aranmak istediğiniz saat aralığını seçebilirsiniz.</p>
-
-        <a class="call-btn" href="tel:+905547524198">
-          <span class="c-left">
-            <span class="c-ico" aria-hidden="true">📞</span>
-            <span>
-              <small>Doğrudan Görüşün</small>
-              <strong>Hemen Ara • +90 554 752 41 98</strong>
-            </span>
-          </span>
-          <span class="c-arr" aria-hidden="true">→</span>
-        </a>
-
-        <div class="or-line">veya sizi biz arayalım</div>
-
-        <div class="card" id="formArea">
-          <!-- ADIM 1: TELEFON -->
-          <div id="step1">
-            <h2 class="card-title">Numaranızı Bırakın, Sizi Arayayım</h2>
-            <p class="card-desc">Telefonunuzu yazdıktan sonra dilerseniz hemen, dilerseniz seçtiğiniz gün ve saatte sizi arayalım.</p>
-            <p class="hp"><label>Boş bırakın <input id="hpField" tabindex="-1" autocomplete="off"></label></p>
-            <label class="field-label" for="tel">Telefon Numaranız</label>
-            <input type="tel" id="tel" name="telefon" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required>
-            <p class="err-msg" id="err1" role="alert"></p>
-            <button type="button" class="primary-btn" id="toStep2">Devam Et →</button>
-          </div>
-
-          <!-- ADIM 2: TARİH & SAAT -->
-          <div id="step2" class="hidden">
-            <div class="step-head">
-              <span class="tel-pill" id="telPreview"></span>
-              <button type="button" class="edit-tel" id="backToStep1">Numarayı düzenle</button>
-            </div>
-
-            <span class="field-label">Ne zaman arayalım?</span>
-            <div class="chips" id="dayChips">
-              <button type="button" class="chip active" data-day="Hemen Şimdi">Hemen Şimdi</button>
-              <button type="button" class="chip" data-day="Bugün">Bugün</button>
-              <button type="button" class="chip" data-day="Yarın">Yarın</button>
-              <button type="button" class="chip" data-day="Başka Gün">Başka Gün Seç</button>
-            </div>
-
-            <div id="customDateWrap">
-              <label class="field-label" for="customDate">Tarih Seçin</label>
-              <input type="date" id="customDate">
-            </div>
-
-            <div id="timeSection">
-              <span class="field-label">Saat Aralığı Seçin</span>
-              <div class="chips times" id="timeChips">
-                <button type="button" class="chip" data-time="09:00 - 11:00">09:00 - 11:00</button>
-                <button type="button" class="chip" data-time="11:00 - 13:00">11:00 - 13:00</button>
-                <button type="button" class="chip" data-time="13:00 - 15:00">13:00 - 15:00</button>
-                <button type="button" class="chip" data-time="15:00 - 17:00">15:00 - 17:00</button>
-                <button type="button" class="chip" data-time="17:00 - 19:00">17:00 - 19:00</button>
-                <button type="button" class="chip" data-time="19:00 - 21:00">19:00 - 21:00</button>
-              </div>
-            </div>
-
-            <p class="err-msg" id="err2" role="alert"></p>
-            <button type="button" class="primary-btn" id="submitBtn">Gönder</button>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- DANIŞMAN HAKKIMDA + FOTOĞRAF SLİDER -->
+  <button id="scrollcue" type="button" aria-label="İletişime geçmek için aşağı kaydırın">
+    <span>
+      <small>Aşağı Kaydırın</small>
+      <b>Hemen Arayın veya Randevu Alın</b>
+    </span>
+    <span class="ico"><i></i></span>
+  </button>
+
+  <!-- 2. İLETİŞİM & RANDEVU -->
+  <section id="iletisim" aria-label="İletişim ve randevu">
+    <div class="contact-wrap">
+      <div class="section-head anim3d">
+        <span class="eyebrow">RE/MAX UP • ÖZEL PORTFÖY DANIŞMANLIĞI</span>
+        <h1>Birebir Görüşme &amp; Bilgi</h1>
+        <p>Özel portföylerimizde fiyat ve detay paylaşımını yalnızca birebir görüşme ile gerçekleştiriyoruz.</p>
+      </div>
+
+      <a class="call-btn anim3d" href="tel:+905547524198">
+        <span class="c-left">
+          <span class="c-ico" aria-hidden="true">📞</span>
+          <span>
+            <small>Doğrudan Görüşün</small>
+            <strong>Hemen Arayın</strong>
+          </span>
+        </span>
+        <span class="c-arr" aria-hidden="true">→</span>
+      </a>
+
+      <div class="or-line anim3d">veya numaranızı bırakın</div>
+
+      <div class="card anim3d" id="formArea">
+        <!-- ADIM 1: TELEFON -->
+        <div id="step1">
+          <h2 class="card-title">Sizi Biz Arayalım</h2>
+          <p class="card-desc">Telefon numaranızı bırakın; dilerseniz hemen, dilerseniz seçeceğiniz gün ve saatte sizi bizzat arayalım.</p>
+          <p class="hp"><label>Boş bırakın <input id="hpField" tabindex="-1" autocomplete="off"></label></p>
+          <label class="field-label" for="tel">Telefon Numaranız</label>
+          <input type="tel" id="tel" name="telefon" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required>
+          <p class="err-msg" id="err1" role="alert"></p>
+          <button type="button" class="primary-btn solid" id="toStep2">Devam Et →</button>
+        </div>
+
+        <!-- ADIM 2: TARİH & SAAT -->
+        <div id="step2" class="hidden">
+          <div class="step-head">
+            <span class="tel-pill" id="telPreview"></span>
+            <button type="button" class="edit-tel" id="backToStep1">Numarayı düzenle</button>
+          </div>
+
+          <span class="field-label">Ne zaman arayalım?</span>
+          <div class="chips" id="dayChips">
+            <button type="button" class="chip active" data-day="Hemen Şimdi">Hemen Şimdi</button>
+            <button type="button" class="chip" data-day="Bugün">Bugün</button>
+            <button type="button" class="chip" data-day="Yarın">Yarın</button>
+            <button type="button" class="chip" data-day="Başka Gün">Başka Gün Seç</button>
+          </div>
+
+          <div id="customDateWrap">
+            <label class="field-label" for="customDate">Tarih Seçin</label>
+            <input type="date" id="customDate">
+          </div>
+
+          <div id="timeSection">
+            <span class="field-label">Saat Aralığı Seçin</span>
+            <div class="chips times" id="timeChips">
+              <button type="button" class="chip" data-time="09:00 - 11:00">09:00 - 11:00</button>
+              <button type="button" class="chip" data-time="11:00 - 13:00">11:00 - 13:00</button>
+              <button type="button" class="chip" data-time="13:00 - 15:00">13:00 - 15:00</button>
+              <button type="button" class="chip" data-time="15:00 - 17:00">15:00 - 17:00</button>
+              <button type="button" class="chip" data-time="17:00 - 19:00">17:00 - 19:00</button>
+              <button type="button" class="chip" data-time="19:00 - 21:00">19:00 - 21:00</button>
+            </div>
+          </div>
+
+          <p class="err-msg" id="err2" role="alert"></p>
+          <button type="button" class="primary-btn solid" id="submitBtn">Gönder</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DANIŞMAN HAKKIMDA + FOTOĞRAF SLİDER -->
   <section id="danisman" aria-label="Danışman hakkında ve fotoğraflar">
     <div class="adv-wrap">
 
-      <div class="slider-box">
+      <div class="slider-box anim3d">
         <div class="slider-track" id="sliderTrack">
           <div class="slide-item"><img src="images/fatih.jpg" alt="Fatih Erdayı"></div>
           <div class="slide-item"><img src="images/fatih-2.jpg" alt="Fatih Erdayı"></div>
@@ -430,7 +529,7 @@ footer{padding:26px 20px;text-align:center;font-size:.8rem;color:#7f7b72;backgro
         <div class="slider-dots" id="sliderDots" aria-label="Fotoğraf göstergeleri"></div>
       </div>
 
-      <div class="adv-info">
+      <div class="adv-info anim3d">
         <h2>Fatih Erdayı</h2>
         <p class="role">RE/MAX UP | Gayrimenkul Danışmanı</p>
         <h3>19 Yıllık Tecrübe, Güçlü İletişim ve Başarı Odaklı Bir Kariyer…</h3>
@@ -453,19 +552,22 @@ footer{padding:26px 20px;text-align:center;font-size:.8rem;color:#7f7b72;backgro
 <script>
 const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyTPLweBUSRbts-EZnG7vf0iGgXVUoP6n5m9pr6ugZYEeAPuhzHUeo0SDCSEQNWVcU8kQ/exec";
 const PHONE_HREF = "tel:+905547524198";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- VİDEO OYNATMA & SES ---- */
 const vid = document.getElementById("vid");
 const snd = document.getElementById("snd");
+const heroWrap = document.getElementById("heroWrap");
+const heroCard = document.getElementById("heroCard");
+
 function tryPlay(){ const p = vid.play(); if(p && p.catch) p.catch(()=>{}); }
-new IntersectionObserver(es => {
-  es.forEach(e => e.isIntersecting && e.intersectionRatio >= 0.25 ? tryPlay() : vid.pause());
-}, { threshold: [0, 0.25, 0.5] }).observe(document.getElementById("hero"));
 document.addEventListener("visibilitychange", () => {
   if(document.hidden) vid.pause();
-  else if(vid.getBoundingClientRect().bottom > 0) tryPlay();
+  else if(heroWrap.getBoundingClientRect().bottom > innerHeight * 0.3) tryPlay();
 });
 addEventListener("pointerdown", tryPlay, { once: true });
+tryPlay();
+
 snd.addEventListener("click", () => {
   vid.muted = !vid.muted;
   snd.textContent = vid.muted ? "🔇 Sesi Aç" : "🔊 Sesi Kapat";
@@ -473,6 +575,55 @@ snd.addEventListener("click", () => {
   tryPlay();
 });
 vid.addEventListener("error", () => { snd.style.display = "none"; }, true);
+
+/* ---- 3D VİDEO ÇIKIŞ ANİMASYONU ---- */
+let targetP = 0, curP = 0;
+function updateHeroScroll(){
+  const maxScroll = Math.max(1, heroWrap.offsetHeight - innerHeight);
+  const r = heroWrap.getBoundingClientRect();
+  targetP = Math.min(Math.max(-r.top / maxScroll, 0), 1);
+  if(r.bottom < innerHeight * 0.25) vid.pause();
+  else if(!document.hidden && vid.paused) tryPlay();
+}
+function renderHero3D(){
+  curP += (targetP - curP) * (reduce ? 1 : 0.14);
+  if(Math.abs(targetP - curP) < 0.0008) curP = targetP;
+  if(!reduce){
+    const scale = 1 - curP * 0.16;
+    const rotX = curP * 14;
+    const transZ = -curP * 140;
+    const transY = -curP * 28;
+    heroCard.style.transform = `translate3d(0,${transY}px,${transZ}px) rotateX(${rotX}deg) scale(${scale})`;
+    heroCard.style.opacity = String(Math.max(0.12, 1 - curP * 0.88));
+  }
+  requestAnimationFrame(renderHero3D);
+}
+addEventListener("scroll", updateHeroScroll, { passive: true });
+addEventListener("resize", updateHeroScroll);
+updateHeroScroll();
+curP = targetP;
+renderHero3D();
+
+/* ---- ALT YÖNLENDİRME BUTONU ---- */
+const cue = document.getElementById("scrollcue");
+const iletisimSec = document.getElementById("iletisim");
+cue.addEventListener("click", () => {
+  iletisimSec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+});
+new IntersectionObserver(es => {
+  es.forEach(e => cue.classList.toggle("hide", e.isIntersecting));
+}, { threshold: 0.15 }).observe(iletisimSec);
+
+/* ---- BÖLÜM 3D GİRİŞ ANİMASYONLARI ---- */
+const animObserver = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add("in");
+      animObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+document.querySelectorAll(".anim3d").forEach(el => animObserver.observe(el));
 
 /* ---- 2 ADIMLI HIZLI FORM & TAKVİM ---- */
 const step1 = document.getElementById("step1");
@@ -602,7 +753,7 @@ submitBtn.addEventListener("click", async () => {
           '<p>' + whenText + '</p>' +
           '<p class="who">Fatih Erdayı • RE/MAX UP Gayrimenkul Danışmanı</p>' +
           '<div class="thanks-actions">' +
-            '<a class="mini-link dark" href="' + PHONE_HREF + '">📞 Beklemeden Hemen Ara</a>' +
+            '<a class="mini-link" href="' + PHONE_HREF + '">📞 Hemen Arayın</a>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -647,8 +798,7 @@ function goToSlide(idx){
 }
 
 function updateDots(){
-  const dots = dotsWrap.querySelectorAll(".dot");
-  dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+  dotsWrap.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === currentSlide));
 }
 
 track.querySelectorAll("img").forEach(img => {
